@@ -12,14 +12,21 @@ workspaces without relying on a CAD model of every object in the scene.
 
 ## Demonstrations
 
-Each video combines the Meshcat planning view with two camera views of the
-real arm executing the planned motion.
+The animated previews below play directly in the README. Click any preview to
+open the full MP4. Each video combines the Meshcat planning view with two
+camera views of the real arm executing the planned motion.
 
-| Demonstration | Video | What it shows |
-| --- | --- | --- |
-| **Reach over and to the side of the cabinet** | [Watch `reach_side`](results_img_videos/videos/reach_side.mp4) | An arm approach around the side of the cabinet. |
-| **Reach above the gap** | [Watch `reach_top`](results_img_videos/videos/reach_top.mp4) | An approach to a pre-task position above the gap between the cabinet and the box. |
-| **Reach inside the gap** | [Watch `reach_inside`](results_img_videos/videos/reach_inside.mp4) | An approach that moves the arm into the space between the cabinet and the box. |
+### Reach over and to the side of the cabinet
+
+[![Animated preview of the reach-side demonstration](results_img_videos/previews/reach_side.gif)](results_img_videos/videos/reach_side.mp4)
+
+### Reach above the gap
+
+[![Animated preview of the reach-top demonstration](results_img_videos/previews/reach_top.gif)](results_img_videos/videos/reach_top.mp4)
+
+### Reach inside the gap
+
+[![Animated preview of the reach-inside demonstration](results_img_videos/previews/reach_inside.gif)](results_img_videos/videos/reach_inside.mp4)
 
 These are arm approach demonstrations: the arm reaches the planned position
 in the scene. The project does not yet detect a hole or perform insertion.
