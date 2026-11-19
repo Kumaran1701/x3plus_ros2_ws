@@ -1,40 +1,111 @@
-# X3Plus ROS 2 Workspace
+# Perception-Aware Arm Planning for the Yahboom X3Plus
 
-Workspace for autonomous manipulation with the Yahboom X3Plus mobile
-manipulator. The long-term project is organized as three stages: navigate the
-mobile base to a task location, perceive the local scene and plan a
-collision-aware arm approach, then perceive and execute the manipulation task.
-The current implementation focuses on the second stage.
+I am working toward autonomous manipulation with the Yahboom X3Plus mobile
+manipulator. The project is split into three stages: navigate the base to a
+task, plan a collision-aware arm approach, then identify and perform the
+manipulation task. This repository focuses on the second stage.
 
-## Project stages
+I built a pipeline that uses RGB-D captures to represent the nearby scene as
+collision geometry, plans an arm trajectory with Drake, and sends that
+trajectory to the physical robot through ROS 2. The goal is to plan around
+workspaces without relying on a CAD model of every object in the scene.
 
-1. **Mobile motion and localization to the target — future work.** The robot
-   needs to navigate to the task location and localize relative to it.
-   Autonomous navigation and localization are not implemented yet; Nav2 with
-   the robot's lidar is the likely direction. The existing base strafe is a
-   controlled motion used for scene capture, not autonomous navigation.
-2. **Collision-aware motion planning to the task — implemented and run on hardware.** RGB-D     perception provides scene geometry for collision checking.
-   Drake's IRIS/GCS workflow plans the arm to a pre-task pose, and ROS 2 nodes
-   stream the trajectory to the robot.
-3. **Manipulation-task execution — next stage.** Future work includes
-   perceiving the target hole and executing insertion, with an enlarged hole
-   tolerance to make the task more robust.
+## Demonstrations
 
-The current planner ends at the pre-task pose: target-hole perception and
-insertion are not yet implemented.
+Each video combines the Meshcat planning view with two camera views of the
+real arm executing the planned motion.
 
-## Results
+| Demonstration | Video | What it shows |
+| --- | --- | --- |
+| **Reach over and to the side of the cabinet** | [Watch `reach_side`](results_img_videos/videos/reach_side.mp4) | An arm approach around the side of the cabinet. |
+| **Reach above the gap** | [Watch `reach_top`](results_img_videos/videos/reach_top.mp4) | An approach to a pre-task position above the gap between the cabinet and the box. |
+| **Reach inside the gap** | [Watch `reach_inside`](results_img_videos/videos/reach_inside.mp4) | An approach that moves the arm into the space between the cabinet and the box. |
 
-Project results and demonstrations are being prepared and will be added soon.
-Planned reporting includes representative obstacle reconstructions, planning
-success and timing across test scenes, and results from hardware trajectory
-execution. Results will include their test conditions and measurement method;
-no performance or accuracy claims are made here yet.
+These are arm approach demonstrations: the arm reaches the planned position
+in the scene. The project does not yet detect a hole or perform insertion.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[RGB-D scene captures] --> B[Point cloud in world frame]
+    B --> C[RANSAC planes<br/>Rasterized plane patches<br/>DBSCAN outlier clusters]
+    C --> D[Convex collision geometry]
+    D --> E[Drake scene and collision checker]
+    E --> F[RRT-Connect arm planning]
+    F --> G[ROS 2 trajectory streaming]
+    G --> H[X3Plus arm]
+```
+
+For the examples below, the RGB-D frames are fused into a point cloud. Large
+planes are segmented, rasterized into patches, and converted to convex hulls;
+DBSCAN is used to cluster non-planar outliers. Drake uses this geometry for
+collision checking and plans an arm path to a pre-task target. The current
+default is RRT-Connect; the planner also contains an IRIS/GCS alternative.
+
+### Example scene processing
+
+The images below show the processing stages for one scene. They are an
+illustration of the pipeline, not a quantitative measure of reconstruction
+accuracy.
+
+<table>
+  <tr>
+    <td align="center"><img src="results_img_videos/pictures/RGB%20Image.png" alt="RGB scene" width="260"><br>RGB scene</td>
+    <td align="center"><img src="results_img_videos/pictures/1_Pointcloud.png" alt="Point cloud" width="260"><br>Point cloud</td>
+    <td align="center"><img src="results_img_videos/pictures/2_PlaneSegment.png" alt="Segmented planes" width="260"><br>Plane segmentation</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="results_img_videos/pictures/3_Outliers.png" alt="Outlier points" width="260"><br>Outlier points</td>
+    <td align="center"><img src="results_img_videos/pictures/4_Raster.png" alt="Rasterized plane patches" width="260"><br>Rasterized patches</td>
+    <td align="center"><img src="results_img_videos/pictures/5_FinalCollision.png" alt="Final collision geometry" width="260"><br>Final collision geometry</td>
+  </tr>
+</table>
+
+## A few design choices
+
+- **RGB-D instead of complete CAD scene models:** the local geometry can be
+  built from captures of the workspace. The task target itself is currently
+  hand-selected in the planner.
+- **Rasterized plane patches plus DBSCAN outlier clusters:** rasterization
+  helps separate disconnected shapes on a shared plane; DBSCAN provides
+  clusters for non-planar returns.
+- **Convex hulls for collision checking:** Drake can check these efficiently.
+  Hulls can fill concavities, while occlusion or sparse depth can leave parts
+  of real objects out of the model.
+- **RRT-Connect as the current default:** it is the active single-query
+  approach planner. IRIS/GCS is retained as an alternative for growing a
+  corridor of safe regions and optimizing a trajectory through it.
+
+## Project status
+
+| Stage | Status |
+| --- | --- |
+| **Mobile motion and localization to the task** | Not implemented. Nav2 with the robot's lidar is a likely direction. The current base strafe is for collecting scene captures, not autonomous navigation. |
+| **Collision-aware arm approach planning** | Implemented and demonstrated in simulation and on the real arm for the three scenes above. |
+| **Manipulation task** | Next: perceive a target hole and work toward insertion, initially allowing for an enlarged hole tolerance. |
+
+The current planner ends at a pre-task position. It does not yet select the
+target hole from perception, make contact, or insert a tool.
+
+## Getting started
+
+This is a ROS 2 workspace for the X3Plus, with a Drake-based planning
+environment. Hardware demonstrations require the robot and its ROS 2
+bringup; planning also requires the local RGB-D capture data and Drake model
+assets. See the package READMEs for package-specific requirements and run
+instructions.
+
+```bash
+cd ~/x3plus_ros2_ws
+colcon build
+source install/setup.bash
+```
 
 ## Package documentation
 
-- [x3plus_bringup](x3plus_bringup/README.md)
-- [x3plus_description](x3plus_description/README.md)
-- [x3plus_drake_planner](x3plus_drake_planner/README.md)
-- [x3plus_motion_planner](x3plus_motion_planner/README.md)
-- [x3plus_perception_utils](x3plus_perception_utils/README.md)
+- [`x3plus_bringup`](x3plus_bringup/README.md) — ROS 2 interface to the robot, sensors, and state estimation.
+- [`x3plus_description`](x3plus_description/README.md) — robot descriptions and geometry assets.
+- [`x3plus_perception_utils`](x3plus_perception_utils/README.md) — RGB-D capture and camera calibration.
+- [`x3plus_drake_planner`](x3plus_drake_planner/README.md) — point-cloud geometry, collision checking, and arm planning.
+- [`x3plus_motion_planner`](x3plus_motion_planner/README.md) — trajectory validation and execution, and the capture strafe.
