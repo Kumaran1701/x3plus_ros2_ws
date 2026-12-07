@@ -3,6 +3,7 @@
 import os
 import rclpy
 import cv2
+import numpy as np
 
 from rclpy.node import Node
 from sensor_msgs.msg import Image
@@ -38,7 +39,7 @@ class SaveCameraSnapshot(Node):
             )
             self.subscribers.append(sub)
 
-        self.get_logger().info('Waiting for one image from each topic...')
+        self.get_logger().info('Waiting for images...')
 
     def image_callback(self, msg, name):
 
@@ -50,14 +51,25 @@ class SaveCameraSnapshot(Node):
                 msg, desired_encoding='passthrough'
             )
 
-            filepath = os.path.join(self.save_dir, f'{name}.png')
+            # Save PNG
+            png_path = os.path.join(self.save_dir, f'{name}.png')
+            cv2.imwrite(png_path, image)
 
-            if not cv2.imwrite(filepath, image):
-                raise RuntimeError('cv2.imwrite failed')
+            # Save NPZ with original image data and metadata
+            npz_path = os.path.join(self.save_dir, f'{name}.npz')
+
+            np.savez_compressed(
+                npz_path,
+                image=image,
+                encoding=msg.encoding,
+                timestamp_sec=msg.header.stamp.sec,
+                timestamp_nanosec=msg.header.stamp.nanosec,
+                frame_id=msg.header.frame_id
+            )
 
             self.saved.add(name)
 
-            self.get_logger().info(f'Saved {filepath}')
+            self.get_logger().info(f'Saved {name}.png and {name}.npz')
 
             if len(self.saved) == len(self.topics):
                 self.get_logger().info('All four images captured!')
