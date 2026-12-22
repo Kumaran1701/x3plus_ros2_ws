@@ -9,6 +9,7 @@ from launch.substitutions import Command, LaunchConfiguration
 from launch_ros.parameter_descriptions import ParameterValue
 from ament_index_python.packages import get_package_share_directory
 import os
+import yaml
 
 def generate_launch_description():
 
@@ -18,6 +19,12 @@ def generate_launch_description():
 
     pkg_path_bringup = get_package_share_directory('x3plus_bringup')
     ekf_config = os.path.join(pkg_path_bringup, 'config', 'x3plus_ekf.yaml')
+    kinect_extrinsic_config = os.path.join(
+        pkg_path_bringup, 'config', 'kinect_extrinsic.yaml'
+    )
+
+    with open(kinect_extrinsic_config, 'r') as extrinsic_file:
+        kinect_extrinsic = yaml.safe_load(extrinsic_file)
 
     # Optional: enable/disbale camera-arm stream
     enable_camera_arm = DeclareLaunchArgument(
@@ -100,21 +107,21 @@ def generate_launch_description():
         output='screen'
     )
 
-    # Static TF: base_link(robot) -> camera_base(azure_kinect)
+    # Static TF: calibrated parent frame -> Kinect camera_base frame
     kinect_extrinsic_tf_node = Node(
         package='tf2_ros',
         executable='static_transform_publisher',
         name='kinect_extrinsic_tf',
         arguments=[
-            '0.404',
-            '0.020',
-            '0.437',
-            '0.000',
-            '0.000',
-            '0.000',
-            '1.000',
-            'base_link',
-            'camera_base'
+            str(kinect_extrinsic['translation']['x']),
+            str(kinect_extrinsic['translation']['y']),
+            str(kinect_extrinsic['translation']['z']),
+            str(kinect_extrinsic['rotation']['x']),
+            str(kinect_extrinsic['rotation']['y']),
+            str(kinect_extrinsic['rotation']['z']),
+            str(kinect_extrinsic['rotation']['w']),
+            kinect_extrinsic['parent_frame'],
+            kinect_extrinsic['child_frame'],
         ],
         output='screen'
     )

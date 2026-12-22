@@ -161,39 +161,6 @@
         <axis xyz="0 1 0" rpy="0 0 0"/>
         <limit effort="100" velocity="1"/>
     </joint>
-    <link name="camera_link">
-        <inertial>
-            <origin xyz="-0.00227617338844674 -6.0192031420306E-06 -0.00616567843043764" rpy="0 0 0"/>
-            <mass value="0.224346273348015"/>
-            <inertia
-                    ixx="0.000420259753235012"
-                    ixy="2.65423313072081E-08"
-                    ixz="-9.20335513714662E-06"
-                    iyy="7.89049803518943E-05"
-                    iyz="6.08195761013683E-09"
-                    izz="0.000414416844201259"/>
-        </inertial>
-        <visual>
-            <origin xyz="0 0 0" rpy="0 0 0"/>
-            <geometry>
-                <mesh filename="package://x3plus_description/meshes/sensor/visual/camera_link.STL"/>
-            </geometry>
-            <material name="">
-                <color rgba="0.7 0.7 0.7 1"/>
-            </material>
-        </visual>
-        <collision>
-            <origin xyz="0 0 0" rpy="0 0 0"/>
-            <geometry>
-                <mesh filename="package://x3plus_description/meshes/sensor/collision/camera_link.STL"/>
-            </geometry>
-        </collision>
-    </link>
-    <joint name="astra_joint" type="fixed">
-        <origin xyz="-0.043645 0 0.41955" rpy="0 0 0"/>
-        <parent link="base_link"/>
-        <child link="camera_link"/>
-    </joint>
     <link name="laser_link">
         <inertial>
             <origin xyz="-0.0193193958962378 0.000338302570666659 -0.01482422577972" rpy="0 0 0"/>
