@@ -1,4 +1,4 @@
-# Perception-Aware Motion Planning for the Yahboom X3Plus Arm
+# Perception-based Motion Planning for the Yahboom X3Plus Arm
 
 I am working toward autonomous manipulation with the Yahboom X3Plus mobile
 manipulator. The project is split into three stages: navigate the base to a
