@@ -40,6 +40,7 @@ class KinectExtrinsicCalibrator(Node):
 
         # ---------- Topic names and frames ----------
 
+
         self.astra_image_topic = '/camera/color/image_raw'
         self.astra_info_topic = '/camera/color/camera_info'
 
