@@ -15,6 +15,7 @@ find_package(tf2_sensor_msgs REQUIRED)
 install(PROGRAMS
   ${PROJECT_NAME}/capture_rgbd_pose.py
   ${PROJECT_NAME}/kinect_astra_calibration.py
+  ${PROJECT_NAME}/sequential_kinect_calibration.py
   ${PROJECT_NAME}/plane_segmentation_rviz.py
   ${PROJECT_NAME}/save_camera_images.py
   DESTINATION lib/${PROJECT_NAME}
