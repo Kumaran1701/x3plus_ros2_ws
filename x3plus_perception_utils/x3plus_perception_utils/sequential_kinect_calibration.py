@@ -427,7 +427,7 @@ def build_parser():
     solve.add_argument("--output", default="kinect_extrinsic.yaml")
     solve.add_argument("--base-frame", default="base_link")
     solve.add_argument("--camera-base-frame", default="camera_base")
-    solve.add_argument("--min-samples", type=int, default=5)
+    solve.add_argument("--min-samples", type=int, default=3)
     return parser
 
 
