@@ -1,0 +1,31 @@
+digraph G {
+"odom" -> "base_footprint"[label=" Broadcaster: default_authority\nAverage rate: 20.161\nBuffer length: 5.059\nMost recent transform: 1797948523.966351\nOldest transform: 1797948518.906963\n"];
+"base_link" -> "camera_base"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_footprint" -> "base_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "arm_link1"[label=" Broadcaster: default_authority\nAverage rate: 17.015\nBuffer length: 2.88\nMost recent transform: 1797948523.926217\nOldest transform: 1797948521.046391\n"];
+"arm_link1" -> "arm_link2"[label=" Broadcaster: default_authority\nAverage rate: 17.015\nBuffer length: 2.88\nMost recent transform: 1797948523.926217\nOldest transform: 1797948521.046391\n"];
+"arm_link2" -> "arm_link3"[label=" Broadcaster: default_authority\nAverage rate: 17.015\nBuffer length: 2.88\nMost recent transform: 1797948523.926217\nOldest transform: 1797948521.046391\n"];
+"arm_link3" -> "arm_link4"[label=" Broadcaster: default_authority\nAverage rate: 17.015\nBuffer length: 2.88\nMost recent transform: 1797948523.926217\nOldest transform: 1797948521.046391\n"];
+"arm_link4" -> "arm_link5"[label=" Broadcaster: default_authority\nAverage rate: 17.015\nBuffer length: 2.88\nMost recent transform: 1797948523.926217\nOldest transform: 1797948521.046391\n"];
+"base_link" -> "back_left_wheel"[label=" Broadcaster: default_authority\nAverage rate: 17.015\nBuffer length: 2.88\nMost recent transform: 1797948523.926217\nOldest transform: 1797948521.046391\n"];
+"base_link" -> "back_right_wheel"[label=" Broadcaster: default_authority\nAverage rate: 17.015\nBuffer length: 2.88\nMost recent transform: 1797948523.926217\nOldest transform: 1797948521.046391\n"];
+"base_link" -> "front_left_wheel"[label=" Broadcaster: default_authority\nAverage rate: 17.015\nBuffer length: 2.88\nMost recent transform: 1797948523.926217\nOldest transform: 1797948521.046391\n"];
+"base_link" -> "front_right_wheel"[label=" Broadcaster: default_authority\nAverage rate: 17.015\nBuffer length: 2.88\nMost recent transform: 1797948523.926217\nOldest transform: 1797948521.046391\n"];
+"arm_link5" -> "rlink1"[label=" Broadcaster: default_authority\nAverage rate: 17.015\nBuffer length: 2.88\nMost recent transform: 1797948523.926217\nOldest transform: 1797948521.046391\n"];
+"arm_link5" -> "llink1"[label=" Broadcaster: default_authority\nAverage rate: 17.015\nBuffer length: 2.88\nMost recent transform: 1797948523.926217\nOldest transform: 1797948521.046391\n"];
+"llink1" -> "llink2"[label=" Broadcaster: default_authority\nAverage rate: 17.015\nBuffer length: 2.88\nMost recent transform: 1797948523.926217\nOldest transform: 1797948521.046391\n"];
+"arm_link5" -> "llink3"[label=" Broadcaster: default_authority\nAverage rate: 17.015\nBuffer length: 2.88\nMost recent transform: 1797948523.926217\nOldest transform: 1797948521.046391\n"];
+"rlink1" -> "rlink2"[label=" Broadcaster: default_authority\nAverage rate: 17.015\nBuffer length: 2.88\nMost recent transform: 1797948523.926217\nOldest transform: 1797948521.046391\n"];
+"arm_link5" -> "rlink3"[label=" Broadcaster: default_authority\nAverage rate: 17.015\nBuffer length: 2.88\nMost recent transform: 1797948523.926217\nOldest transform: 1797948521.046391\n"];
+"depth_camera_link" -> "imu_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "laser_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"arm_link4" -> "mono_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"camera_base" -> "camera_body"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"camera_base" -> "camera_visor"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"camera_base" -> "depth_camera_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"depth_camera_link" -> "rgb_camera_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1797948524.031509"[ shape=plaintext ] ;
+}->"odom";
+}
